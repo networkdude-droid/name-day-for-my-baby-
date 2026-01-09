@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #fbd3e9, #c6d7ff);
+  color: #4a2c3a;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Floating hearts background */
+.hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.heart-bg {
+  position: absolute;
+  bottom: -50px;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  10% { opacity: 0.6; }
+  100% {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hidden {
+  display: none;
+}
+
+h1 {
+  font-size: 2.6em;
+  margin-bottom: 25px;
+}
+
+#apologyText span {
+  opacity: 0;
+  animation: fadeIn 0.8s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Main heart animation */
+.heart {
+  font-size: 3em;
+  margin-top: 40px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.button {
+  margin-top: 40px;
+  padding: 15px 35px;
+  background: #ff5fa2;
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 1.1em;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background hearts -->
+<div class="hearts" id="hearts"></div>
+
+<!-- APOLOGY SECTION -->
+<div class="section" id="apology">
+  <h1>I’m Sorry 💔</h1>
+  <p id="apologyText"></p>
+
+  <div id="heartSection" class="hidden">
+    <div class="heart">💗</div>
+    <div class="button" onclick="showNameDay()">Continue</div>
+  </div>
+</div>
+
+<!-- NAME DAY SECTION -->
+<div class="section hidden" id="nameday">
+  <h1>Happy Name Day ❤️</h1>
+  <p>
+    Your name is not just a word to me.<br>
+    It’s my comfort, my peace, my favorite sound.<br><br>
+    No matter how far we are,<br>
+    I promise I’ll never stop choosing you,<br>
+    never stop loving you.<br><br>
+    Today, I celebrate you —<br>
+    and the beautiful name that owns my heart.<br>
+    but to me u will always be smiling instead of stefani petkovska.<br>
+    I love you smiing my love Stefani Petkovska, my best friend stefi and my wife Stefani Petkovska Pradhan 
+  </p>
+  <div class="heart">💖</div>
+</div>
+
+<script>
+/* Apology typing animation */
+const apologyMessage = [
+  "I know I hurt you, and I know I made you feel forgotten.",
+  "That was never my intention, and I’m truly sorry.",
+  "Forgetting the day never meant forgetting you."
+  "I didnt forget baby i wanted to do aomething and i missed,"
+  "You are always in my heart — every single moment."
+];
+
+const apologyText = document.getElementById("apologyText");
+
+apologyMessage.forEach((line, index) => {
+  setTimeout(() => {
+    const span = document.createElement("span");
+    span.innerHTML = line + "<br><br>";
+    apologyText.appendChild(span);
+  }, index * 1200);
+});
+
+setTimeout(() => {
+  document.getElementById("heartSection").classList.remove("hidden");
+}, apologyMessage.length * 1200 + 800);
+
+/* Switch section */
+function showNameDay() {
+  document.getElementById("apology").classList.add("hidden");
+  document.getElementById("nameday").classList.remove("hidden");
+}
+
+/* Floating hearts generator */
+const heartsContainer = document.getElementById("hearts");
+const heartEmojis = ["💖","💗","💘","💕","💞"];
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart-bg");
+  heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+  heart.style.fontSize = (14 + Math.random() * 20) + "px";
+  heartsContainer.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 12000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
